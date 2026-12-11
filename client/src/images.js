@@ -7,9 +7,9 @@
 // layout. To swap a photo, change only its URL here.
 export const IMAGES = {
   hero: {
-    src: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1200&q=80&auto=format&fit=crop',
-    alt: 'Students in graduation gowns celebrating on campus',
-    credit: 'Unsplash — photo-1523050854058-8df90110c9f1',
+    src: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1200&q=80&auto=format&fit=crop',
+    alt: 'Students studying together on campus',
+    credit: 'Unsplash — photo-1523240795612-9a054b0db644',
   },
   services: {
     gcse: {

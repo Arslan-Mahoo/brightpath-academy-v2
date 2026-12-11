@@ -21,7 +21,7 @@ export const config = {
   name: 'BrightPath Academy',
   tagline: 'Learn anywhere. Achieve everywhere.',
   logo: '/logo.svg',
-  WHATSAPP_NUMBER: '',
+  WHATSAPP_NUMBER: '923071459420',
   WHATSAPP_MESSAGE:
     'Hello BrightPath Academy, I would like to book a free demo lesson.',
   email: 'hello@brightpath-academy.example',

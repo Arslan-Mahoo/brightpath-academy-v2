@@ -209,7 +209,7 @@ All photos are royalty-free images from **Unsplash** (https://unsplash.com — f
 
 | Where | Unsplash photo ID |
 |---|---|
-| Home hero | photo-1523050854058-8df90110c9f1 (students celebrating) |
+| Home hero | photo-1523240795612-9a054b0db644 (students studying together) — replaced 2026-12-11: the old hero photo (photo-1523050854058-8df90110c9f1) returned 404 on Unsplash, so no image showed on the homepage |
 | GCSE card | photo-1509062522246-3755977927d7 (classroom) |
 | IGCSE card | photo-1522202176988-66273c2fd55f (students on laptops) |
 | A Level card | photo-1503676260728-1c00da094a0b (study materials) |
