@@ -1,0 +1,192 @@
+/* BrightPath Academy v2 — styles (React frontend, client/src/index.css).
+   LIGHT MODE ONLY — no dark mode, no theme toggle anywhere in the project.
+   Pastel palette: EXACTLY 3 accent colours + neutrals.
+   - Blue  #AEC6E8  (primary / hero)
+   - Peach #FFD6B3  (secondary / highlights)
+   - Mint  #BFE3C6  (success / tertiary)
+   Neutrals: white #FFFFFF, light #F7F8FA, dark slate text #1F2937,
+   muted text #5B6470. Do NOT add other accent colours.
+   System fonts only. Images are royalty-free Unsplash photos
+   (see client/src/images.js) — no other external assets.
+   Mobile-first: base styles are for small screens; @media (min-width)
+   rules add the desktop layout. Breakpoints: 640px, 900px. */
+
+:root {
+  --blue: #aec6e8;
+  --peach: #ffd6b3;
+  --mint: #bfe3c6;
+  --white: #ffffff;
+  --light: #f7f8fa;
+  --ink: #1f2937;
+  --muted: #5b6470;
+  --border: #e3e6eb;
+  --radius: 14px;
+  --max-width: 1100px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--white); line-height: 1.6; font-size: 16px; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 { line-height: 1.25; margin: 0 0 0.5rem; }
+p { margin: 0 0 1rem; }
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 1rem; }
+.section { padding: 3.5rem 0; }
+.section-light { background: var(--light); }
+.section-title { font-size: 1.75rem; text-align: center; }
+.section-sub { text-align: center; color: var(--muted); max-width: 640px; margin: 0 auto 2rem; }
+.center { text-align: center; }
+.muted-text { color: var(--muted); }
+
+/* Skip link for keyboard users */
+.skip-link { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--white); padding: 0.5rem 1rem; z-index: 100; }
+.skip-link:focus { left: 0.5rem; top: 0.5rem; }
+
+/* ---- Header / nav — exactly 4 buttons ---- */
+.site-header { position: sticky; top: 0; z-index: 50; background: var(--white); border-bottom: 1px solid var(--border); }
+.header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding-top: 0.6rem; padding-bottom: 0.6rem; }
+/* Brand is a <button> (it switches to the Home view) — reset button styles. */
+.brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; font-size: 1.1rem; background: none; border: 0; cursor: pointer; font-family: inherit; color: var(--ink); padding: 0; }
+.brand img { width: 40px; height: 40px; }
+.nav-links { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; gap: 0.5rem; }
+
+/* ---- Buttons — SHARED HOVER TRANSITION (one rule, every button) ----
+   Every button / link-button on the site uses class "btn" (or is listed
+   in the shared-transition group below) and gets the SAME transition:
+   background-color, color, border-color, box-shadow and transform all
+   animate over 0.2s. Hover = lift 1px + shadow + colour change.
+   RULE (AGENTS.md): do NOT add a one-off :hover style or a different
+   transition to any button — change this shared block instead. */
+.btn, .carousel-btn, .dot, .social-list a, .whatsapp-btn {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.btn { display: inline-block; padding: 0.75rem 1.4rem; border-radius: 999px; text-decoration: none; font-weight: 700; border: 2px solid transparent; cursor: pointer; font-size: 1rem; font-family: inherit; }
+.btn-primary { background: var(--ink); color: var(--white); }
+.btn-secondary { background: var(--peach); color: var(--ink); }
+.btn-mint { background: var(--mint); color: var(--ink); }
+.btn-small { padding: 0.45rem 1rem; font-size: 0.9rem; }
+/* Nav buttons: pastel blue pills; the ACTIVE view is peach + ink border. */
+.btn-nav { background: var(--blue); color: var(--ink); padding: 0.5rem 1rem; }
+.btn-nav.active { background: var(--peach); border-color: var(--ink); }
+.btn-social { background: var(--peach); color: var(--ink); }
+/* Shared hover: lift + shadow + colour change (same for every .btn). */
+.btn:hover, .btn:focus-visible { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(31, 41, 55, 0.18); }
+.btn-primary:hover, .btn-primary:focus-visible { background: var(--blue); color: var(--ink); }
+.btn-secondary:hover, .btn-secondary:focus-visible { background: var(--mint); }
+.btn-mint:hover, .btn-mint:focus-visible { background: var(--peach); }
+.btn-social:hover, .btn-social:focus-visible { background: var(--mint); }
+.btn-nav:hover, .btn-nav:focus-visible { background: var(--peach); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* ---- Hero (Home view) ---- */
+.hero { background: linear-gradient(180deg, var(--blue) 0%, #dbe7f7 100%); padding: 3rem 0; }
+.hero-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; }
+.hero h1 { font-size: 2rem; }
+.hero p.lead { font-size: 1.1rem; color: var(--muted); max-width: 640px; margin: 0 auto 1.5rem; }
+.hero-text { text-align: center; }
+.hero-actions { display: flex; flex-direction: column; gap: 0.75rem; align-items: center; margin-bottom: 1rem; }
+.hero-note { color: var(--muted); font-size: 0.95rem; }
+.hero-img { width: 100%; border-radius: var(--radius); object-fit: cover; aspect-ratio: 16 / 10; }
+/* Image fallback (SmartImage): pastel block shown when a photo fails. */
+.img-fallback { background: linear-gradient(135deg, var(--blue), var(--mint)); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; padding: 2rem; text-align: center; color: var(--ink); font-weight: 600; min-height: 180px; }
+.hero-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; list-style: none; margin: 0; padding: 0; }
+.hero-stats div { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.75rem 1.1rem; min-width: 120px; text-align: center; }
+.hero-stats strong { display: block; font-size: 1.4rem; }
+.hero-stats span { color: var(--muted); font-size: 0.9rem; }
+.pill-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; list-style: none; margin: 0 0 2rem; padding: 0; }
+.pill { background: var(--mint); border-radius: 999px; padding: 0.4rem 1rem; font-weight: 700; }
+
+/* ---- Cards ---- */
+.card-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+.card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; }
+.card h3 { font-size: 1.15rem; }
+.card p { color: var(--muted); margin-bottom: 0.5rem; }
+.card .tag { display: inline-block; font-size: 0.8rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 999px; margin-bottom: 0.6rem; }
+.tag-blue { background: var(--blue); }
+.tag-peach { background: var(--peach); }
+.tag-mint { background: var(--mint); }
+
+/* ---- Services view ---- */
+.service-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+.service-card { display: flex; flex-direction: column; }
+.service-img { width: 100%; border-radius: var(--radius); object-fit: cover; aspect-ratio: 16 / 9; margin-bottom: 1rem; }
+.service-detail { margin-top: 1rem; display: grid; gap: 1rem; }
+.subject-card h4 { font-size: 1.15rem; margin-bottom: 0.25rem; }
+.subject-card h5 { font-size: 1rem; margin: 1rem 0 0.5rem; }
+.syllabus-list { margin: 0 0 0.5rem; padding-left: 1.2rem; color: var(--muted); }
+.paper-list { list-style: none; margin: 0; padding: 0; }
+.paper-item { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.5rem 0; border-top: 1px solid var(--border); }
+.paper-item > span { display: flex; flex-direction: column; }
+.paper-meta { color: var(--muted); font-size: 0.85rem; }
+.paper-soon { color: var(--muted); font-size: 0.85rem; font-style: italic; white-space: nowrap; }
+
+/* ---- Reviews view ---- */
+.review-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+.review-head { display: flex; gap: 1rem; align-items: center; margin-bottom: 0.75rem; }
+.avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.avatar.img-fallback { min-height: 56px; padding: 0.25rem; font-size: 0.7rem; }
+.review-name { font-weight: 700; margin-bottom: 0; }
+.review-meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 0; }
+.stars { color: var(--ink); letter-spacing: 0.1rem; }
+.review-quote { font-size: 1.05rem; margin-bottom: 0; }
+
+/* ---- Contact view ---- */
+.contact-wrap { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+.contact-info ul { padding-left: 1.2rem; color: var(--muted); }
+form label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+form input, form select, form textarea { width: 100%; padding: 0.7rem; border: 1px solid var(--border); border-radius: 10px; font: inherit; margin-bottom: 1rem; background: var(--white); }
+form input:focus, form select:focus, form textarea:focus { outline: 3px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+.form-status { font-weight: 600; min-height: 1.5em; }
+.form-status.success { color: #2e7d32; }
+.form-status.error { color: #b3261e; }
+.social-list { display: flex; flex-wrap: wrap; gap: 0.75rem; list-style: none; margin: 0 0 1rem; padding: 0; }
+
+/* ---- Footer ---- */
+.site-footer { background: var(--ink); color: var(--white); padding: 2.5rem 0 1.5rem; }
+.footer-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+.site-footer a { color: var(--white); }
+.site-footer ul { list-style: none; margin: 0; padding: 0; }
+.site-footer li { margin-bottom: 0.4rem; }
+.footer-link { background: none; border: 0; padding: 0; cursor: pointer; color: var(--white); font: inherit; text-decoration: underline; }
+.footer-note { text-align: center; color: #cbd5e1; margin: 2rem 0 0; font-size: 0.9rem; }
+
+/* ---- WhatsApp floating button ---- */
+.whatsapp-btn { position: fixed; right: 1rem; bottom: 1rem; z-index: 60; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--mint); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2); text-decoration: none; padding: 0; color: var(--ink); }
+.whatsapp-btn svg { width: 1.9rem; height: 1.9rem; }
+.whatsapp-btn:hover, .whatsapp-btn:focus-visible { background: var(--peach); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25); }
+
+/* ---- Admin panel (kept from v0.3.0) ---- */
+.admin-page { min-height: 70vh; }
+.admin-narrow { max-width: 480px; }
+.admin-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.admin-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 1.5rem; }
+.admin-list { list-style: none; margin: 1.5rem 0 0; padding: 0; }
+.admin-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.75rem 0; border-top: 1px solid var(--border); }
+
+/* ---- Breakpoints ---- */
+@media (min-width: 640px) {
+  .hero h1 { font-size: 2.6rem; }
+  .hero-actions { flex-direction: row; justify-content: center; }
+  .hero-grid { grid-template-columns: 1fr 1fr; }
+  .hero-text { text-align: left; }
+  .hero p.lead { margin-left: 0; }
+  .hero-actions { justify-content: flex-start; }
+  .card-grid { grid-template-columns: 1fr 1fr; }
+  .review-grid { grid-template-columns: 1fr 1fr; }
+  .contact-wrap { grid-template-columns: 1fr 1.4fr; }
+  .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+}
+
+@media (min-width: 900px) {
+  .header-inner { flex-wrap: nowrap; }
+  .card-grid { grid-template-columns: repeat(4, 1fr); }
+  .service-grid { grid-template-columns: 1fr 1fr; }
+  .review-grid { grid-template-columns: repeat(3, 1fr); }
+  .hero { padding: 5rem 0 4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .carousel-btn, .dot, .social-list a, .whatsapp-btn { transition: none; }
+}

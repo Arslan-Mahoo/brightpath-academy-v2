@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Local SQLite database — created automatically on first run.
+# Never commit the binary .db file; see docs/DATABASE.md.
+*.db
+*.db-journal
+data/
+
+# Environment / secrets
+.env
+
+# Logs and OS files
+*.log
+.DS_Store
+
+# Built React frontend (created by `npm run build`)
+client/dist/
+
+# Uploaded files (admin panel) — created on first upload, never committed.
+# Uploads do NOT persist on Render free tier / ephemeral hosts.
+uploads/

@@ -1,0 +1,26 @@
+{
+  "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "express": "^4.21.2",
+    "multer": "^2.0.1"
+  },
+  "description": "BrightPath Academy v2 (dummy brand name) \u2014 single-page tutoring website for GCSE, IGCSE, A Level, AS-Levels, 11+ and Quran students. React 19 + Vite frontend, Express + SQLite backend.",
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "server/index.js",
+  "name": "brightpath-academy-v2",
+  "scripts": {
+    "build": "npm run build --prefix client",
+    "dev": "concurrently \"node --watch server/index.js\" \"npm run dev --prefix client\"",
+    "dev:client": "npm run dev --prefix client",
+    "dev:server": "node --watch server/index.js",
+    "seed": "node server/seed.js",
+    "start": "node server/index.js"
+  },
+  "type": "commonjs",
+  "version": "1.0.0"
+}
